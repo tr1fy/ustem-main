@@ -1374,7 +1374,7 @@ export const partnerLogos: {
   { slug: 'qalam-balam', name: 'Qalam Balam', w: 65, h: 66 },
   { slug: 'pine', name: 'pine', w: 110, h: 35 },
   { slug: 'marwin', name: 'Marwin', w: 141, h: 29 },
-  { slug: 'aif', name: 'aif.', w: 75, h: 39 },
+  { slug: 'kaes', name: 'KAES', w: 137, h: 40 },
   { slug: 'cannect-ai', name: 'Cannect.ai', w: 163, h: 19 },
   { slug: 'unitree', name: 'Unitree', w: 142, h: 28 },
   { slug: 'lego-education', name: 'LEGO Education', w: 126, h: 30 },
