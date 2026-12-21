@@ -1370,7 +1370,6 @@ export const partnerLogos: {
   { slug: 'stem-shop', name: 'STEM Shop', w: 91, h: 31 },
   { slug: 'google-for-education', name: 'Google for Education', w: 91, h: 44 },
   { slug: 'stem-solutions', name: 'STEM Solutions', w: 172, h: 25 },
-  { slug: 'investly-hub', name: 'Investly Hub by Eurasian Hub', w: 122, h: 39 },
   { slug: 'qalam-balam', name: 'Qalam Balam', w: 65, h: 66 },
   { slug: 'pine', name: 'pine', w: 110, h: 35 },
   { slug: 'marwin', name: 'Marwin', w: 141, h: 29 },
