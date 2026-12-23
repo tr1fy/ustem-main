@@ -114,7 +114,7 @@ export function StaggerReveal({
 
 /**
  * Competitions showcase (TZ §6.3, §7.2, §7.4).
- *   'home'    — 3 flagship cards + a bento of 8 direction tiles. The heading
+ *   'home'    — 4 flagship cards + a bento of 8 direction tiles. The heading
  *               and its single "All competitions" link belong to the
  *               homepage (TZ §6.3), so nothing here repeats that link.
  *   'catalog' — /competitions: age filter (only once ages exist) and two

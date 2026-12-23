@@ -43,9 +43,9 @@ const text = {
     'The foundation is the official operator of FIRST programs in Kazakhstan, Uzbekistan and Kyrgyzstan.'
   ),
   competitionsLine: words(
-    'Үш флагман іс-шара және сегіз жарыс бағыты.',
-    'Три флагманских события и восемь направлений.',
-    'Three flagship events and eight competition tracks.'
+    'Төрт флагман іс-шара және сегіз жарыс бағыты.',
+    'Четыре флагманских события и восемь направлений.',
+    'Four flagship events and eight competition tracks.'
   ),
   teacherTraining: words('Педагогтерді оқыту', 'Обучение педагогов', 'Teacher training'),
   milestones: words(

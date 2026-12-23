@@ -7,6 +7,7 @@ import { alternatesFor, htmlLang, siteUrl } from '@/lib/seo'
 import {
   eventBySlug,
   events,
+  pageEvents,
   localize,
   navItems,
   site,
@@ -16,6 +17,7 @@ import {
 } from '@/lib/site-content'
 import { coverImage, coverSize } from '../../_components/competition-card'
 import CompetitionDetail from '../../_components/competition-detail'
+import EventLink from '../../_components/event-link'
 import FlagshipPage from '../../_components/flagship-page'
 import { StaggerReveal } from '../../_components/competitions-showcase'
 import { NewsCard, latestNews } from '../../_components/news-card'
@@ -86,7 +88,7 @@ function eventJsonLd(event: SiteEvent, locale: string) {
 type Params = { params: { locale: string; slug: string } }
 
 export function generateStaticParams() {
-  return events.map(({ slug }) => ({ slug }))
+  return pageEvents.map(({ slug }) => ({ slug }))
 }
 
 export function generateMetadata({
@@ -215,9 +217,10 @@ export default function CompetitionPage({ params: { locale, slug } }: Params) {
               <ul className='cmp-others-list' role='list'>
                 {others.map((item, index) => (
                   <li key={item.slug} style={{ '--i': index } as CSSProperties}>
-                    <Link
+                    <EventLink
                       className='cmp-other'
-                      href={`/competitions/${item.slug}`}
+                      event={item}
+                      locale={locale}
                     >
                       <span className='cmp-other-thumb'>
                         <img
@@ -236,7 +239,7 @@ export default function CompetitionPage({ params: { locale, slug } }: Params) {
                       <span className='cmp-other-go' aria-hidden='true'>
                         <ArrowRightIcon />
                       </span>
-                    </Link>
+                    </EventLink>
                   </li>
                 ))}
               </ul>

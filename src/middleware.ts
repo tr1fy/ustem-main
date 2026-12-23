@@ -32,5 +32,6 @@ export default function middleware(request: NextRequest) {
 }
 
 // Everything except Next internals, Vercel internals and files with an
-// extension (public assets, robots.txt, sitemap.xml, favicon.ico).
-export const config = { matcher: ['/((?!_next|_vercel|.*\\..*).*)'] }
+// extension (public assets, robots.txt, sitemap.xml, favicon.ico), and the
+// standalone CAU Convergence 2027 page (rewrites() in next.config.js).
+export const config = { matcher: ['/((?!_next|_vercel|cau-convergence-2027$|.*\\..*).*)'] }

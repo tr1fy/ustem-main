@@ -42,6 +42,15 @@ const nextConfig = {
       }
     ];
   },
+  // Standalone event page outside the locales (deploy/htaccess does the same).
+  async rewrites() {
+    return [
+      {
+        source: '/cau-convergence-2027',
+        destination: '/cau-convergence-2027.html'
+      }
+    ];
+  },
   async headers() {
     return [
       {

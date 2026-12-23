@@ -21,6 +21,10 @@ RewriteEngine On
 # the URL (/ru/..., /en/...). No cookie is read.
 RewriteRule ^ - [E=UL:kz]
 
+# CAU Convergence 2027 has its own standalone page outside the locales
+# (public/cau-convergence-2027.html; rewrites() in next.config.js).
+RewriteRule ^cau-convergence-2027/?$ /cau-convergence-2027.html [NC,L]
+
 # '/' and any path without a locale prefix (/about, old or mistyped links)
 # go to the same path under the visitor's language. Files (/images/...,
 # robots.txt, sitemap.xml) and /_next/ are left alone. Temporary (307).

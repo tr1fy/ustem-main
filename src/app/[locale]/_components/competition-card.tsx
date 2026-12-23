@@ -1,8 +1,8 @@
 import type { MouseEvent } from 'react'
-import { ArrowRightIcon } from '@heroicons/react/24/outline'
-import { Link } from '@/i18n/routing'
+import { ArrowRightIcon, ArrowUpRightIcon } from '@heroicons/react/24/outline'
 import { imageVariant } from '@/lib/image-variant'
 import { localize, ui, type Localized, type SiteEvent } from '@/lib/site-content'
+import EventLink from './event-link'
 
 /**
  * Competition card (TZ §6.3, §7.4) in the brand-guideline style. Flagship:
@@ -18,6 +18,7 @@ import { localize, ui, type Localized, type SiteEvent } from '@/lib/site-content
 const coverSizes: Record<string, [number, number]> = {
   '/images/projects/almaty-tech-cup-cover.jpg': [1800, 900],
   '/images/projects/alem-tech-fest-cover.jpg': [1800, 900],
+  '/images/projects/cau-convergence-2027-cover.jpg': [1800, 900],
   '/images/competitions/first-robotics.jpg': [1600, 881],
   '/images/competitions/alem-drone-league.jpg': [1600, 899],
   '/images/competitions/wso.jpg': [1591, 1356],
@@ -126,14 +127,19 @@ export function CompetitionCard({
       </div>
       <div className='cmp-card-body'>
         <h3 className='cmp-card-title'>
-          <Link
+          <EventLink
             className='cmp-card-link'
-            href={`/competitions/${event.slug}`}
+            event={event}
+            locale={locale}
             data-cmp-slug={event.slug}
-            onClick={onOpen ? click => onOpen(click, event.slug) : undefined}
+            onClick={
+              onOpen && !event.directUrl
+                ? click => onOpen(click, event.slug)
+                : undefined
+            }
           >
             {event.title}
-          </Link>
+          </EventLink>
         </h3>
         <p className='cmp-card-fact'>{localize(event.fact, locale)}</p>
         {size === 'flagship' && event.next && (
@@ -174,7 +180,7 @@ export function CompetitionCard({
       )}
       {/* Decorative: the stretched title link is the real target. */}
       <span className='cmp-card-go' aria-hidden='true'>
-        <ArrowRightIcon />
+        {event.directUrl ? <ArrowUpRightIcon /> : <ArrowRightIcon />}
       </span>
     </article>
   )

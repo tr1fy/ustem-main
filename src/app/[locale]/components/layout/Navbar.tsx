@@ -46,6 +46,7 @@ import {
 } from '@/lib/site-content'
 
 import { UstemLogo } from '../shared/FirstLogo'
+import EventLink from '../../_components/event-link'
 
 /** Header-only copy that is not part of the shared `ui` dictionary. */
 const text = {
@@ -507,15 +508,16 @@ export default function Navbar() {
                         >
                           {flagshipEvents.map(event => (
                             <li key={event.slug}>
-                              <Link
-                                href={`/competitions/${event.slug}`}
+                              <EventLink
+                                event={event}
+                                locale={locale}
                                 className='hdr-panel-link'
                                 aria-current={currentFor(
                                   `/competitions/${event.slug}`
                                 )}
                               >
                                 {event.title}
-                              </Link>
+                              </EventLink>
                             </li>
                           ))}
                         </ul>
@@ -697,8 +699,9 @@ export default function Navbar() {
                       >
                         {flagshipEvents.map(event => (
                           <li key={event.slug}>
-                            <Link
-                              href={`/competitions/${event.slug}`}
+                            <EventLink
+                              event={event}
+                              locale={locale}
                               className='hdr-m-sublink'
                               aria-current={currentFor(
                                 `/competitions/${event.slug}`
@@ -706,7 +709,7 @@ export default function Navbar() {
                               onClick={closeMenu}
                             >
                               {event.title}
-                            </Link>
+                            </EventLink>
                           </li>
                         ))}
                       </ul>

@@ -509,9 +509,9 @@ export const ui = {
   source: words('Дереккөз', 'Источник', 'Source'),
   sourceAsOf: words('Дерек күні', 'Актуально на', 'As of'),
   competitionsTitle: words(
-    'Үш флагман іс-шара және жыл бойы — сегіз бағыт бойынша жарыстар',
-    'Три флагманских события и круглый год — соревнования по восьми направлениям',
-    'Three flagship events and year-round competitions in eight tracks'
+    'Төрт флагман іс-шара және жыл бойы — сегіз бағыт бойынша жарыстар',
+    'Четыре флагманских события и круглый год — соревнования по восьми направлениям',
+    'Four flagship events and year-round competitions in eight tracks'
   ),
   competitionsLead: connectEnabled
     ? words(
@@ -779,7 +779,7 @@ export type FlagshipPage = {
   }
 }
 
-/** Competitions catalogue (TZ §7.1): 3 flagships + 8 directions, in TZ order. */
+/** Competitions catalogue (TZ §7.1): 4 flagships + 8 directions, in TZ order. */
 export type SiteEvent = {
   slug: string
   title: string
@@ -794,6 +794,9 @@ export type SiteEvent = {
   cover: string
   coverPosition?: string
   officialUrl?: string
+  /** Links open this address instead of /competitions/{slug}, which then
+      does not exist. */
+  directUrl?: string
   /** Filled in by the foundation (TZ §14 item 6). Hidden while empty. */
   age?: Localized
   ageRange?: [number, number]
@@ -1107,6 +1110,36 @@ export const events: SiteEvent[] = [
     }
   },
   {
+    slug: 'cau-convergence',
+    title: 'CAU Convergence',
+    kind: 'flagship',
+    fact: words(
+      'Студенттерге арналған халықаралық робототехника жарысы. Ташкент.',
+      'Международное соревнование по робототехнике для студентов. Ташкент.',
+      'International robotics competition for university students. Tashkent.'
+    ),
+    detail: words(
+      'Университет студенттеріне арналған халықаралық робототехника жарысы 2027 жылғы 8–10 сәуірде Ташкентте өтеді. Үш сайыс: Humanoid Challenge, Rescue Challenge және Red Team CTF. Жүлде қоры — 66 000 $. Қатысу тегін, тіркелу 2027 жылғы 24 қаңтарға дейін.',
+      'Международное соревнование по робототехнике для студентов университетов пройдёт 8–10 апреля 2027 года в Ташкенте. Три состязания: Humanoid Challenge, Rescue Challenge и Red Team CTF. Призовой фонд — $66 000. Участие бесплатное, регистрация до 24 января 2027 года.',
+      'An international robotics competition for university students, held on 8–10 April 2027 in Tashkent. Three competitions: Humanoid Challenge, Rescue Challenge and Red Team CTF. The prize fund is $66,000. Participation is free; register by 24 January 2027.'
+    ),
+    meta: words(
+      '3 сайыс · жүлде қоры 66 000 $ · тіркелу 2027 ж. 24 қаңтарға дейін',
+      '3 состязания · призовой фонд $66 000 · регистрация до 24 января 2027',
+      '3 competitions · $66,000 prize fund · register by 24 January 2027'
+    ),
+    next: words(
+      '8–10 сәуір 2027 · Ташкент',
+      '8–10 апреля 2027 · Ташкент',
+      '8–10 April 2027 · Tashkent'
+    ),
+    cover: '/images/projects/cau-convergence-2027-cover.jpg',
+    // No page of ours: every link opens the event's own site, which is
+    // served from here (public/cau-convergence-2027.html; clean URL in
+    // deploy/htaccess). User 2026-12-23.
+    directUrl: '/cau-convergence-2027'
+  },
+  {
     slug: 'first-robotics',
     title: 'FIRST Robotics',
     kind: 'direction',
@@ -1272,7 +1305,9 @@ export const events: SiteEvent[] = [
 ]
 export const flagshipEvents = events.filter(item => item.kind === 'flagship')
 export const directionEvents = events.filter(item => item.kind === 'direction')
-export const eventBySlug = (slug: string) => events.find(item => item.slug === slug)
+/** Events that have a /competitions/{slug} page on this site. */
+export const pageEvents = events.filter(item => !item.directUrl)
+export const eventBySlug = (slug: string) => pageEvents.find(item => item.slug === slug)
 
 /** Projects block (TZ §6.4): STEM Hanym · USTEM Academy · Jasampaz Urpaq,
     the program between the two projects (user 2026-11-05). Flagship

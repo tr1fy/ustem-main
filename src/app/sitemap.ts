@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { events, news } from '@/lib/site-content'
+import { news, pageEvents } from '@/lib/site-content'
 import { locales, siteUrl } from '@/lib/seo'
 
 const staticPaths = [
@@ -18,7 +18,7 @@ const staticPaths = [
 export default function sitemap(): MetadataRoute.Sitemap {
   const paths = [
     ...staticPaths,
-    ...events.map(item => `/competitions/${item.slug}`),
+    ...pageEvents.map(item => `/competitions/${item.slug}`),
     ...news.map(item => `/news/${item.slug}`)
   ]
   // The public-discussion archives exist only in Kazakh and Russian; their
@@ -33,6 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: path === '' ? 1 : 0.6
   })
   return [
+    // The event's own page (public/cau-convergence-2027.html), no locales.
+    { url: `${siteUrl}/cau-convergence-2027`, changeFrequency: 'weekly' as const, priority: 0.6 },
     ...paths.flatMap(path => locales.map(locale => entry(locale, path))),
     ...archives.flatMap(path => ['kz', 'ru'].map(locale => entry(locale, path)))
   ]
