@@ -1041,6 +1041,36 @@ export const events: SiteEvent[] = [
     }
   },
   {
+    slug: 'cau-convergence',
+    title: 'CAU Convergence',
+    kind: 'flagship',
+    fact: words(
+      'Студенттерге арналған халықаралық робототехника жарысы. Ташкент.',
+      'Международное соревнование по робототехнике для студентов. Ташкент.',
+      'International robotics competition for university students. Tashkent.'
+    ),
+    detail: words(
+      'Университет студенттеріне арналған халықаралық робототехника жарысы 2027 жылғы 8–10 сәуірде Ташкентте өтеді. Үш сайыс: Humanoid Challenge, Rescue Challenge және Red Team CTF. Жүлде қоры — 66 000 $. Қатысу тегін, тіркелу 2027 жылғы 24 қаңтарға дейін.',
+      'Международное соревнование по робототехнике для студентов университетов пройдёт 8–10 апреля 2027 года в Ташкенте. Три состязания: Humanoid Challenge, Rescue Challenge и Red Team CTF. Призовой фонд — $66 000. Участие бесплатное, регистрация до 24 января 2027 года.',
+      'An international robotics competition for university students, held on 8–10 April 2027 in Tashkent. Three competitions: Humanoid Challenge, Rescue Challenge and Red Team CTF. The prize fund is $66,000. Participation is free; register by 24 January 2027.'
+    ),
+    meta: words(
+      '3 сайыс · жүлде қоры 66 000 $ · тіркелу 2027 ж. 24 қаңтарға дейін',
+      '3 состязания · призовой фонд $66 000 · регистрация до 24 января 2027',
+      '3 competitions · $66,000 prize fund · register by 24 January 2027'
+    ),
+    next: words(
+      '8–10 сәуір 2027 · Ташкент',
+      '8–10 апреля 2027 · Ташкент',
+      '8–10 April 2027 · Tashkent'
+    ),
+    cover: '/images/projects/cau-convergence-2027-cover.jpg',
+    // No page of ours: every link opens the event's own site, which is
+    // served from here (public/cau-convergence-2027.html; clean URL in
+    // deploy/htaccess). User 2026-12-23.
+    directUrl: '/cau-convergence-2027'
+  },
+  {
     slug: 'digital-bridge',
     title: 'AI & Digital Bridge',
     kind: 'flagship',
@@ -1108,36 +1138,6 @@ export const events: SiteEvent[] = [
         telegram: { handle: 't.me/firstroboticskz', url: 'https://t.me/firstroboticskz' }
       }
     }
-  },
-  {
-    slug: 'cau-convergence',
-    title: 'CAU Convergence',
-    kind: 'flagship',
-    fact: words(
-      'Студенттерге арналған халықаралық робототехника жарысы. Ташкент.',
-      'Международное соревнование по робототехнике для студентов. Ташкент.',
-      'International robotics competition for university students. Tashkent.'
-    ),
-    detail: words(
-      'Университет студенттеріне арналған халықаралық робототехника жарысы 2027 жылғы 8–10 сәуірде Ташкентте өтеді. Үш сайыс: Humanoid Challenge, Rescue Challenge және Red Team CTF. Жүлде қоры — 66 000 $. Қатысу тегін, тіркелу 2027 жылғы 24 қаңтарға дейін.',
-      'Международное соревнование по робототехнике для студентов университетов пройдёт 8–10 апреля 2027 года в Ташкенте. Три состязания: Humanoid Challenge, Rescue Challenge и Red Team CTF. Призовой фонд — $66 000. Участие бесплатное, регистрация до 24 января 2027 года.',
-      'An international robotics competition for university students, held on 8–10 April 2027 in Tashkent. Three competitions: Humanoid Challenge, Rescue Challenge and Red Team CTF. The prize fund is $66,000. Participation is free; register by 24 January 2027.'
-    ),
-    meta: words(
-      '3 сайыс · жүлде қоры 66 000 $ · тіркелу 2027 ж. 24 қаңтарға дейін',
-      '3 состязания · призовой фонд $66 000 · регистрация до 24 января 2027',
-      '3 competitions · $66,000 prize fund · register by 24 January 2027'
-    ),
-    next: words(
-      '8–10 сәуір 2027 · Ташкент',
-      '8–10 апреля 2027 · Ташкент',
-      '8–10 April 2027 · Tashkent'
-    ),
-    cover: '/images/projects/cau-convergence-2027-cover.jpg',
-    // No page of ours: every link opens the event's own site, which is
-    // served from here (public/cau-convergence-2027.html; clean URL in
-    // deploy/htaccess). User 2026-12-23.
-    directUrl: '/cau-convergence-2027'
   },
   {
     slug: 'first-robotics',
