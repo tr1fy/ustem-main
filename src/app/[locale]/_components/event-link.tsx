@@ -10,8 +10,7 @@ const newTab = words(
 
 /**
  * Link to a competition: its page here, or its own site in a new tab when the
- * event has `directUrl`. That site has no Kazakh version, so Kazakh visitors
- * get the Russian one.
+ * event has `directUrl` (that site picks its language by itself).
  */
 export default function EventLink({
   event,
@@ -26,7 +25,7 @@ export default function EventLink({
     return (
       <a
         {...props}
-        href={`${event.directUrl}?lang=${locale === 'en' ? 'en' : 'ru'}`}
+        href={event.directUrl}
         target='_blank'
         rel='noreferrer'
       >

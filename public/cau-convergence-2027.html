@@ -173,6 +173,8 @@ document.querySelectorAll("#lang button").forEach(function(b){b.onclick=function
 document.querySelectorAll(".tab").forEach(function(b){b.onclick=function(){cur=+b.dataset.c;document.querySelectorAll(".tab").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});renderComp()}});
 var q=new URLSearchParams(location.search).get("lang");
 var nav=(navigator.language||"en").slice(0,2),saved=null;try{saved=localStorage.getItem("cau_lang")}catch(e){}
+if(nav==="kk")nav="ru";
 setLang(q||saved||(T[nav]?nav:"en"));
+if(q)try{history.replaceState(null,"",location.pathname+location.hash)}catch(e){}
 
 </script></body></html>
