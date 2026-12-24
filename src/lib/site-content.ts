@@ -1050,14 +1050,14 @@ export const events: SiteEvent[] = [
       'International robotics competition for university students. Tashkent.'
     ),
     detail: words(
-      'Университет студенттеріне арналған халықаралық робототехника жарысы 2027 жылғы 8–10 сәуірде Ташкентте өтеді. Үш сайыс: Humanoid Challenge, Rescue Challenge және Red Team CTF. Жүлде қоры — 66 000 $. Қатысу тегін, тіркелу 2027 жылғы 24 қаңтарға дейін.',
-      'Международное соревнование по робототехнике для студентов университетов пройдёт 8–10 апреля 2027 года в Ташкенте. Три состязания: Humanoid Challenge, Rescue Challenge и Red Team CTF. Призовой фонд — $66 000. Участие бесплатное, регистрация до 24 января 2027 года.',
-      'An international robotics competition for university students, held on 8–10 April 2027 in Tashkent. Three competitions: Humanoid Challenge, Rescue Challenge and Red Team CTF. The prize fund is $66,000. Participation is free; register by 24 January 2027.'
+      'Университет студенттеріне арналған халықаралық робототехника жарысы 2027 жылғы 8–10 сәуірде Ташкентте өтеді. Үш сайыс: Humanoid Challenge, Rescue Challenge және Red Team CTF. Жүлде қоры — 66 000 $. Қатысу тегін, тіркелу 2027 жылғы 25 қаңтарға дейін (сол күнді қоса алғанда).',
+      'Международное соревнование по робототехнике для студентов университетов пройдёт 8–10 апреля 2027 года в Ташкенте. Три состязания: Humanoid Challenge, Rescue Challenge и Red Team CTF. Призовой фонд — $66 000. Участие бесплатное, регистрация до 25 января 2027 года включительно.',
+      'An international robotics competition for university students, held on 8–10 April 2027 in Tashkent. Three competitions: Humanoid Challenge, Rescue Challenge and Red Team CTF. The prize fund is $66,000. Participation is free; register by 25 January 2027 inclusive.'
     ),
     meta: words(
-      '3 сайыс · жүлде қоры 66 000 $ · тіркелу 2027 ж. 24 қаңтарға дейін',
-      '3 состязания · призовой фонд $66 000 · регистрация до 24 января 2027',
-      '3 competitions · $66,000 prize fund · register by 24 January 2027'
+      '3 сайыс · жүлде қоры 66 000 $ · тіркелу 2027 ж. 25 қаңтарға дейін (қоса алғанда)',
+      '3 состязания · призовой фонд $66 000 · регистрация до 25 января 2027 включительно',
+      '3 competitions · $66,000 prize fund · register by 25 January 2027 inclusive'
     ),
     next: words(
       '8–10 сәуір 2027 · Ташкент',
